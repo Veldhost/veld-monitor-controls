@@ -75,9 +75,11 @@ dbus-run-session -- bash -c '
         sleep 1.5
     }
     SCHEMA_DIR="$2"
+    set_key show-panel-icon true
     set_key placement below-volume
     set_key placement gnome-default
     set_key placement above-volume
+    set_key show-panel-icon false
     set_key hidden-displays "[\"x\"]"
     set_key show-rgb true
     set_key brightness-up "[\"<Super>F2\"]"
