@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Optional brightness icon in the top bar, off by default. Scrolling over it
+  changes the brightness of all displays by the shortcut step
+  ([#8](https://github.com/Veldhost/veld-monitor-controls/issues/8))
+
 ## 1.0.4 — 2026-11-07
 
 - Fix "Could not detect displays" when a display without DDC/CI, such as a

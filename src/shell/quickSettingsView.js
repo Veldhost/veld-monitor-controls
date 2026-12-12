@@ -35,6 +35,7 @@ export class QuickSettingsView {
         this._placeIdleId = 0;
 
         this._buildSlider();
+        this._buildIndicator();
         this._place();
         this._unsubscribe = manager.subscribe(() => this.sync());
     }
@@ -44,11 +45,12 @@ export class QuickSettingsView {
         const placement = this._settings.get_string('placement');
 
         if (placement === 'gnome-default') {
-            this._indicator = new SystemIndicator();
             this._indicator.quickSettingsItems.push(this._slider);
             quickSettings.addExternalIndicator(this._indicator, 2);
             return;
         }
+
+        quickSettings.addExternalIndicator(this._indicator);
 
         // At startup GNOME creates its volume indicator asynchronously, then
         // adds it to the panel and its items to the menu in one run.
@@ -77,6 +79,31 @@ export class QuickSettingsView {
         const volume = quickSettings._volumeOutput.quickSettingsItems.at(-1);
         const sibling = placement === 'below-volume' ? volume.get_next_sibling() : volume;
         quickSettings.menu.insertItemBefore(this._slider, sibling, 2);
+    }
+
+    _buildIndicator() {
+        this._indicator = new SystemIndicator();
+        this._panelIcon = this._indicator._addIndicator();
+        this._panelIcon.icon_name = 'display-brightness-symbolic';
+        this._panelIcon.reactive = true;
+        this._panelIcon.visible = false;
+
+        // Mutter sends a discrete scroll event for each wheel click and for
+        // each step of smooth touchpad scrolling.  Like GNOME's volume icon,
+        // follow the physical direction, also with natural scrolling.
+        this._panelIcon.connect('scroll-event', (_actor, event) => {
+            const sign = event.get_scroll_flags() & Clutter.ScrollFlags.INVERTED ? -1 : 1;
+            switch (event.get_scroll_direction()) {
+            case Clutter.ScrollDirection.UP:
+                this._extension.stepBrightness(sign);
+                return Clutter.EVENT_STOP;
+            case Clutter.ScrollDirection.DOWN:
+                this._extension.stepBrightness(-sign);
+                return Clutter.EVENT_STOP;
+            default:
+                return Clutter.EVENT_PROPAGATE;
+            }
+        });
     }
 
     _buildSlider() {
@@ -180,6 +207,8 @@ export class QuickSettingsView {
             this._manager.getControlRange(display, VCP.BRIGHTNESS) !== null);
 
         this._slider.visible = brightnessDisplays.length > 0;
+        this._panelIcon.visible = this._slider.visible &&
+            this._settings.get_boolean('show-panel-icon');
         if (!this._slider.visible)
             return;
 

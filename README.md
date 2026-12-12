@@ -27,7 +27,7 @@ It is designed to feel native:
 - one section per monitor, with its own brightness and controls
 - the fast `ddcutil-service` path when available, with automatic CLI fallback
 - clear separation between monitor controls and global display options
-- no extra panel icon, no ads and no telemetry
+- no extra panel icon unless you turn one on, no ads and no telemetry
 
 ## Features
 
@@ -36,6 +36,7 @@ It is designed to feel native:
 - **Contrast**, **monitor volume**, **mute**, **input source**, **color preset**
   and optional **RGB gain**
 - **OSD feedback** and configurable keyboard shortcuts
+- **Optional top bar icon**: scroll over it to change brightness, like GNOME's volume icon
 - **Friendly display names** and per-monitor visibility
 - **Fast backend** using `ddcutil-service`, with automatic `ddcutil` CLI fallback
 - **Input safety warning** before switching to an inactive input

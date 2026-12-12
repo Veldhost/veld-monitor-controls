@@ -7,6 +7,12 @@
       <summary>Where to place the brightness slider</summary>
     </key>
 
+    <key name="show-panel-icon" type="b">
+      <default>false</default>
+      <summary>Show a brightness icon in the top bar</summary>
+      <description>Scrolling over the icon changes the brightness of all displays.</description>
+    </key>
+
     <key name="backend" type="s">
       <default>'auto'</default>
       <summary>DDC backend</summary>

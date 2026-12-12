@@ -128,14 +128,14 @@ export default class VeldMonitorControlsExtension extends Extension {
             this._settings,
             Meta.KeyBindingFlags.NONE,
             Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
-            () => this._stepBrightness(1));
+            () => this.stepBrightness(1));
 
         Main.wm.addKeybinding(
             'brightness-down',
             this._settings,
             Meta.KeyBindingFlags.NONE,
             Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW,
-            () => this._stepBrightness(-1));
+            () => this.stepBrightness(-1));
     }
 
     _removeKeybindings() {
@@ -143,7 +143,7 @@ export default class VeldMonitorControlsExtension extends Extension {
         Main.wm.removeKeybinding('brightness-down');
     }
 
-    _stepBrightness(direction) {
+    stepBrightness(direction) {
         if (!this._manager.hasBrightness)
             return;
 

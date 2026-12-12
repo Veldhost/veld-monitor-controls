@@ -257,6 +257,9 @@ export default class VeldMonitorControlsPreferences extends ExtensionPreferences
                 {value: 'gnome-default', label: _('GNOME default position')},
             ]);
 
+        addSwitch(placement, settings, 'show-panel-icon', _('Show icon in top bar'),
+            _('Scroll over the icon to change the brightness of all displays.'));
+
         addCombo(placement, settings, 'update-mode', _('Update mode'),
             _('Live mode writes while dragging; on-release sends only the final value.'),
             [
@@ -371,7 +374,7 @@ export default class VeldMonitorControlsPreferences extends ExtensionPreferences
         addShortcutRow(shortcutGroup, settings, 'brightness-up', _('Increase brightness'));
         addShortcutRow(shortcutGroup, settings, 'brightness-down', _('Decrease brightness'));
         addSpin(shortcutGroup, settings, 'shortcut-step-percent', _('Step'),
-            _('Percentage change per shortcut press.'), 1, 50);
+            _('Percentage change per shortcut press or scroll step on the top bar icon.'), 1, 50);
 
         const displays = new Adw.PreferencesPage({
             title: _('Displays'),
