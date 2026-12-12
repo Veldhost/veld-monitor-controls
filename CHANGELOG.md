@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.5 — 2026-12-12
 
 - Optional brightness icon in the top bar, off by default. Scrolling over it
   changes the brightness of all displays by the shortcut step
