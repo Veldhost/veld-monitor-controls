@@ -10,8 +10,8 @@ contrast, input, color and audio.
 [Source code](https://github.com/Veldhost/veld-monitor-controls) ·
 [Report an issue](https://github.com/Veldhost/veld-monitor-controls/issues)
 
-> **GNOME Extensions listing:** coming soon. Until it is approved, install from
-> the latest GitHub release or build from source.
+> Install from [GNOME Extensions](https://extensions.gnome.org/extension/11468/veld-monitor-controls/)
+> or download the [latest GitHub release](https://github.com/Veldhost/veld-monitor-controls/releases/latest).
 
 ![Veld Monitor Controls in GNOME Quick Settings](docs/screenshots/02-monitor-menu-detail.png)
 
@@ -36,7 +36,7 @@ It is designed to feel native:
 - **Contrast**, **monitor volume**, **mute**, **input source**, **color preset**
   and optional **RGB gain**
 - **OSD feedback** and configurable keyboard shortcuts
-- **Optional top bar icon**: scroll over it to change brightness, like GNOME's volume icon
+- **Optional top bar icon**: scroll over it to change brightness, like GNOME's volume icon (requires 1.0.5 or later)
 - **Friendly display names** and per-monitor visibility
 - **Fast backend** using `ddcutil-service`, with automatic `ddcutil` CLI fallback
 - **Input safety warning** before switching to an inactive input
@@ -111,6 +111,11 @@ The extension automatically uses the service when available and falls back to
 the `ddcutil` command otherwise.
 
 ### 4. Install the extension
+
+#### From GNOME Extensions
+
+Open [Veld Monitor Controls on GNOME Extensions](https://extensions.gnome.org/extension/11468/veld-monitor-controls/)
+and select **Install**.
 
 #### From a GitHub release
 
