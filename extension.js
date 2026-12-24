@@ -9,6 +9,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {DdcManager} from './src/core/manager.js';
+import {VCP} from './src/core/capabilities.js';
+import {SHORTCUT_TARGETS, selectShortcutDisplays} from './src/core/shortcutTarget.js';
 import {clamp, logError} from './src/core/util.js';
 import {showBrightnessOsd} from './src/shell/osd.js';
 import {QuickSettingsView} from './src/shell/quickSettingsView.js';
@@ -144,17 +146,37 @@ export default class VeldMonitorControlsExtension extends Extension {
     }
 
     stepBrightness(direction) {
-        if (!this._manager.hasBrightness)
+        const target = this._settings.get_string('shortcut-target');
+        const pointerMonitor = target === SHORTCUT_TARGETS.POINTER
+            ? this._getPointerMonitor()
+            : -1;
+        const displays = selectShortcutDisplays(
+            this._manager.displays, target, pointerMonitor)
+            .filter(display => this._manager.getControlRange(display, VCP.BRIGHTNESS));
+
+        if (displays.length === 0)
             return;
 
-        const current = this._manager.getMasterFraction() ?? 0.5;
+        const current = displays.length === 1
+            ? this._manager.getControlFraction(displays[0], VCP.BRIGHTNESS)
+            : this._manager.getMasterFraction();
         const step = this._settings.get_int('shortcut-step-percent') / 100;
-        const next = clamp(current + direction * step, 0, 1);
+        const next = clamp((current ?? 0.5) + direction * step, 0, 1);
 
-        this._manager.applyMaster(next);
+        for (const display of displays)
+            this._manager.applyControl(display, VCP.BRIGHTNESS, next);
 
         if (this._settings.get_boolean('show-osd'))
-            showBrightnessOsd(this._manager.displays, next);
+            showBrightnessOsd(displays, next);
+    }
+
+    _getPointerMonitor() {
+        try {
+            return global.display.get_current_monitor();
+        } catch (error) {
+            logError('could not determine the monitor under the pointer', error.message);
+            return -1;
+        }
     }
 
     _notify(message) {

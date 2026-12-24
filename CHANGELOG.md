@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Brightness shortcuts can target the monitor under the pointer, with an option
+  to keep adjusting all monitors.
+
 ## 1.0.5 — 2026-12-12
 
 - Optional brightness icon in the top bar, off by default. Scrolling over it

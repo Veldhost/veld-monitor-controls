@@ -35,7 +35,8 @@ It is designed to feel native:
 - **Per-monitor brightness** sliders with live percentages
 - **Contrast**, **monitor volume**, **mute**, **input source**, **color preset**
   and optional **RGB gain**
-- **OSD feedback** and configurable keyboard shortcuts
+- **OSD feedback** and configurable keyboard shortcuts, which can target the
+  monitor under the pointer or all monitors
 - **Optional top bar icon**: scroll over it to change brightness, like GNOME's volume icon (requires 1.0.5 or later)
 - **Friendly display names** and per-monitor visibility
 - **Fast backend** using `ddcutil-service`, with automatic `ddcutil` CLI fallback
@@ -161,7 +162,9 @@ above volume by default. Use the chevron to open:
 - **Display options** with display settings and a refresh action
 
 The extension preferences let you choose the slider placement, write behavior,
-visible controls, shortcuts, friendly display names and per-monitor visibility.
+visible controls, shortcut target and step, friendly display names and
+per-monitor visibility. The default shortcut target is the monitor under the
+pointer.
 
 ## Compatibility
 

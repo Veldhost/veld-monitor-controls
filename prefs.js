@@ -373,6 +373,11 @@ export default class VeldMonitorControlsPreferences extends ExtensionPreferences
 
         addShortcutRow(shortcutGroup, settings, 'brightness-up', _('Increase brightness'));
         addShortcutRow(shortcutGroup, settings, 'brightness-down', _('Decrease brightness'));
+        addCombo(shortcutGroup, settings, 'shortcut-target', _('Shortcut target'),
+            _('Choose which monitor the brightness shortcuts adjust.'), [
+                {value: 'pointer', label: _('Monitor under pointer')},
+                {value: 'all', label: _('All monitors')},
+            ]);
         addSpin(shortcutGroup, settings, 'shortcut-step-percent', _('Step'),
             _('Percentage change per shortcut press or scroll step on the top bar icon.'), 1, 50);
 

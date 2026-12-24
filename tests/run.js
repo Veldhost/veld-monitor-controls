@@ -8,6 +8,7 @@ import {parseCapabilities, VCP, valueName} from '../src/core/capabilities.js';
 import {parseDetectOutput, parseGetVcpLines} from '../src/backend/parsers.js';
 import {pairDisplays} from '../src/core/displayLayout.js';
 import {DdcManager} from '../src/core/manager.js';
+import {SHORTCUT_TARGETS, selectShortcutDisplays} from '../src/core/shortcutTarget.js';
 
 let failures = 0;
 
@@ -115,6 +116,19 @@ const mutter = [
 const paired = pairDisplays(mutter, displays);
 equal('pair by connector and serial', paired.map(p => p.connector), ['HDMI-1', 'DP-3']);
 equal('pair names', paired.map(p => p.name), ['MSI MP271Q', 'LG ULTRAGEAR']);
+
+const shortcutDisplays = [
+    {key: 'left', logicalIndex: 0},
+    {key: 'right', logicalIndex: 1},
+];
+equal('shortcut target follows pointer',
+    selectShortcutDisplays(shortcutDisplays, SHORTCUT_TARGETS.POINTER, 1)
+        .map(display => display.key), ['right']);
+equal('shortcut target all monitors',
+    selectShortcutDisplays(shortcutDisplays, SHORTCUT_TARGETS.ALL, 1)
+        .map(display => display.key), ['left', 'right']);
+equal('shortcut target with no matching monitor',
+    selectShortcutDisplays(shortcutDisplays, SHORTCUT_TARGETS.POINTER, -1), []);
 
 // The first write to a control must reach the monitor.
 const settings = {

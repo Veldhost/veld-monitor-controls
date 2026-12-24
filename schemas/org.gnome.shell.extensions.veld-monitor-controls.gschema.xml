@@ -85,6 +85,12 @@
       <summary>Decrease brightness shortcut</summary>
     </key>
 
+    <key name="shortcut-target" type="s">
+      <default>'pointer'</default>
+      <summary>Monitor targeted by brightness shortcuts</summary>
+      <description>Adjust the monitor under the pointer or all monitors.</description>
+    </key>
+
     <key name="shortcut-step-percent" type="i">
       <default>5</default>
       <range min="1" max="50"/>
